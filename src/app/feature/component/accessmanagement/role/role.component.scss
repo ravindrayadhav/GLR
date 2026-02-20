@@ -1,0 +1,43 @@
+.btn-search {
+    background: #1c37a1;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s ease-in-out;
+    min-width: 100px;
+    flex: 1;
+}
+.btn-reset {
+    background: #6c757d;
+    color: #fff;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.15s ease-in-out;
+    min-width: 80px;
+    flex: 1;
+}
+.download-button {
+    background-color: #1e00a3;
+    border: transparent;
+    border-radius: 7px;
+    height: 36px;
+    padding-left: 5px;
+    color: #fff;
+}
+span.selected-item{
+    padding: 0px!important;
+    max-width:100%!important;
+}
+.multiselect-dropdown .dropdown-btn .selected-item-container .selected-item{
+  padding: 0px!important;  
+  max-width: 100%!important;
+}
+span.selected-item {
+    max-width: 100% !important;
+}

@@ -1,0 +1,97 @@
+<!-- top-bar.component.html (FULL) -->
+<section id="content">
+  <nav class="navbar fixed-top">
+    <div>
+      <span class="text-lg mb-0 text-white font-bold">
+        {{ selectedMenuLabel }}
+      </span>
+    </div>
+
+    <div class="profile-section">
+      <a class="profile">
+        <p class="mt-3 text-white font-bold text-sm">{{ userName }}</p>
+      </a>
+
+      <button class="logout-btn" (click)="logout()">
+        <i class="fa-solid fa-right-from-bracket" style="font-size: 12px"></i>
+      </button>
+    </div>
+  </nav>
+</section>
+
+<section class="main-section">
+  <nav class="navbar2 fixed-top">
+    <div class="title-wrapper">
+      <img src="http://44.231.6.59:8080/Spam-controller/assets/logo-tvas.png" class="title-icon" />
+      <h6 class="text-lg mb-0 title-text">Gateway Location Register</h6>
+    </div>
+
+    <div class="profile-section2">
+      <a class="profile2">
+        <p style="color: white; font-size: 8px; font-weight: 500" class="m-0">
+          {{ userName }}
+        </p>
+      </a>
+
+      <img
+        src="https://static.vecteezy.com/system/resources/previews/000/439/863/original/vector-users-icon.jpg"
+        class="profile-img2"
+        alt="Profile Image"
+      />
+
+      <div>
+        <button class="menu-icon2" (click)="toggleFullScreenMenu()">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="fullscreen-menu" *ngIf="isFullScreenMenuVisible">
+    <div class="fullscreen-header">
+      <h5>Menu</h5>
+      <button class="close-btn" (click)="toggleFullScreenMenu()">✖</button>
+    </div>
+
+    <ul class="fullscreen-menu-list">
+      <li
+        *ngFor="let item of menuItems"
+        [class.active]="item.isActive"
+        (click)="toggleSubmenu(item)"
+      >
+        <a
+          [routerLink]="item.link"
+          (click)="toggleFullScreenSubmenu($event, item)"
+          [class.pointer]="item.link"
+        >
+          <div class="menu-title">
+            <div class="flex">
+              <i
+                class="menu-icon me-2"
+                *ngIf="item.icon?.startsWith('bi')"
+                [class]="item.icon"
+              ></i>
+
+              <span class="menu-text">{{ item.label }}</span>
+            </div>
+
+            <mat-icon
+              *ngIf="item.children?.length"
+              [style.transform]="item.open ? 'rotate(90deg)' : 'rotate(0deg)'"
+              style="transition: transform 0.3s; cursor: pointer"
+            >
+              chevron_right
+            </mat-icon>
+          </div>
+        </a>
+
+        <!-- ✅ submenu -->
+        <ul *ngIf="item.children?.length && item.open" class="submenu">
+          <li *ngFor="let child of item.children">
+            <a (click)="onChildClick(child)">{{ child.label }}</a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>

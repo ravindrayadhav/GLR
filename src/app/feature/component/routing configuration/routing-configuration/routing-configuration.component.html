@@ -1,0 +1,162 @@
+<!--spinner start-->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)"color="#fff"type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<!--spinner end-->
+
+
+<div class="page">
+
+  <!-- Header -->
+  <div class="card top-card">
+    <div class="card-body">
+      <h2 class="page-title">{{ title }}</h2>
+      <p class="page-subtitle">{{ subtitle }}</p>
+    </div>
+  </div>
+
+  <!-- GT Routing Rules -->
+  <div class="card section-card mt-3">
+    <div class="card-body">
+      <div class="section-title">GT Routing Rules</div>
+      <hr class="section-divider" />
+
+      <button class="btn btn-primary btn-action mb-3" (click)="addRoute()">
+        Add New Route
+      </button>
+
+      <div class="table-responsive">
+        <table class="table align-middle professional-table">
+          <thead>
+            <tr>
+              <th>GT Pattern</th>
+              <th>Destination</th>
+              <th>Priority</th>
+              <th>Protocol</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <!-- ✅ pagedData instead of rules -->
+            <tr *ngFor="let r of pagedData">
+              <td>{{ r.pattern }}</td>
+              <td>{{ r.destination }}</td>
+              <td>{{ r.priority }}</td>
+              <td>{{ r.protocol }}</td>
+              <td>
+                <span class="status-pill" [class.active]="r.active">
+                  {{ r.active ? 'Active' : 'Inactive' }}
+                </span>
+              </td>
+              <td class="actions-col">
+                <!-- <button class="icon-btn" type="button" (click)="editRule(r)" title="Edit">
+                  ✏️
+                </button> -->
+                 <button class="icon-btn" type="button" (click)="editRule(r)" title="Edit">
+                <i class="bi bi-pencil-fill"></i>
+                </button>
+                 <button class="icon-btn" type="button" (click)="deleteRule(r)" title="Delete">
+                <i class="bi bi-trash3-fill"></i>
+                </button>
+                <!-- <button class="icon-btn" type="button" (click)="deleteRule(r)" title="Delete">
+                  🗑️
+                </button> -->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ✅ Pagination (your exact example, just tableData/pagedData) -->
+      <nav *ngIf="tableData.length > itemsPerPage" class="mt-3">
+        <ul class="pagination justify-content-end">
+          <li class="page-item" [class.disabled]="currentPage === 1">
+            <a class="page-link" (click)="changePage(currentPage - 1)">Previous</a>
+          </li>
+
+          <li class="page-item" *ngIf="getVisiblePages()[0] > 1">
+            <a class="page-link" (click)="changePage(1)">1</a>
+          </li>
+
+          <li class="page-item disabled" *ngIf="getVisiblePages()[0] > 2">
+            <span class="page-link">...</span>
+          </li>
+
+          <li
+            class="page-item"
+            *ngFor="let page of getVisiblePages()"
+            [class.active]="currentPage === page">
+            <a class="page-link" (click)="changePage(page)">{{ page }}</a>
+          </li>
+
+          <li
+            class="page-item disabled"
+            *ngIf="
+              getVisiblePages()[getVisiblePages().length - 1] < totalPages - 1
+            ">
+            <span class="page-link">...</span>
+          </li>
+
+          <li
+            class="page-item"
+            *ngIf="
+              getVisiblePages()[getVisiblePages().length - 1] < totalPages
+            ">
+            <a class="page-link" (click)="changePage(totalPages)">
+              {{ totalPages }}
+            </a>
+          </li>
+
+          <li class="page-item" [class.disabled]="currentPage === totalPages">
+            <a class="page-link" (click)="changePage(currentPage + 1)">Next</a>
+          </li>
+        </ul>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- Default Routing Configuration -->
+  <div class="card section-card mt-3">
+    <div class="card-body">
+      <div class="section-title">Default Routing Configuration</div>
+      <hr class="section-divider" />
+
+      <div class="row g-3">
+        <div class="col-12 col-md-6 col-xl-3">
+          <label class="form-label fw-semibold">Default HLR</label>
+          <select class="form-select" [(ngModel)]="config.defaultHlr">
+            <option *ngFor="let h of hlrOptions" [ngValue]="h">{{ h }}</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+          <label class="form-label fw-semibold">Failover Behavior</label>
+          <select class="form-select" [(ngModel)]="config.failover">
+            <option [ngValue]="'Priority Based'">Priority Based</option>
+            <option [ngValue]="'Round Robin'">Round Robin</option>
+            <option [ngValue]="'Least Connections'">Least Connections</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+          <label class="form-label fw-semibold">Timeout (seconds)</label>
+          <input type="number" class="form-control" [(ngModel)]="config.timeoutSeconds" min="1" />
+        </div>
+
+        <div class="col-12 col-md-6 col-xl-3">
+          <label class="form-label fw-semibold">Max Retries</label>
+          <input type="number" class="form-control" [(ngModel)]="config.maxRetries" min="0" />
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex gap-2 flex-wrap">
+        <button class="btn btn-primary btn-action" (click)="saveConfig()">Save Configuration</button>
+        <button class="btn btn-light btn-action btn-light-gray" (click)="resetConfig()">Reset to Default</button>
+      </div>
+    </div>
+  </div>
+
+</div>

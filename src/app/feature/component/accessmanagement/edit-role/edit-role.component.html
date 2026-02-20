@@ -1,0 +1,58 @@
+<div class="first-container">
+  <div class="card-body">
+    <div class="row container-head">
+      <div class="col-8">
+        <p style="color: #fff; margin-top: 1rem;">Edit Role</p>
+      </div>
+    </div>
+
+    <form class="firsthead" [formGroup]="editroleForm">
+      <div class="row" style="margin-top: 20px; margin-bottom: 10px; padding: 0 1rem;">
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-semibold">Role Name</label>
+          <input type="text" class="form-control" formControlName="roleName" maxlength="50" />
+          <div *ngIf="submitted && f['roleName']?.errors">
+            <span class="text-danger">Role Name is Required</span>
+          </div>
+        </div>
+
+        <div class="col-md-4 mb-3">
+          <label class="form-label fw-semibold">Report Name</label>
+
+          <ng-multiselect-dropdown
+            [data]="reportOptions"
+            formControlName="reportName"
+            [settings]="multiselectListSettings5"
+            [placeholder]="'Select Report Name'">
+          </ng-multiselect-dropdown>
+
+          <div *ngIf="submitted && f['reportName']?.errors">
+            <span class="text-danger">Report name is Required</span>
+          </div>
+        </div>
+
+      
+
+      </div>
+      <div class="row">
+        <div class="col-md-4"></div>
+          <div class="col-md-2 mb-3">
+          <button class="buttons1 form-control" type="button" style="color:#fff;"
+                  (click)="onInsert()" [disabled]="isSaving">
+            {{ isSaving ? 'Updating...' : 'Update' }}
+          </button>
+        </div>
+
+        <div class="col-md-2 mb-3">
+          <button class="buttons1 form-control" type="button" style="color:#fff;"
+                  (click)="onClose()" [disabled]="isSaving">
+            Cancel
+          </button>
+        </div>
+        <div class="col-md-4"></div>
+        
+      </div>
+    </form>
+  </div>
+</div>

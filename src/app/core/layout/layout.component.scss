@@ -1,0 +1,47 @@
+.main-content {
+  width: 100%;
+  overflow: hidden;
+}
+
+.topbar {
+  width: 100%;
+  display: block;
+}
+
+.page-body {
+  padding: 20px;
+}
+.main-content {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;        // full height
+  min-width: 0;         // IMPORTANT for flex scroll
+}
+
+/* topbar fixed height */
+.topbar {
+  flex: 0 0 64px;       // adjust if your topbar height is different
+}
+
+/* ✅ THIS CREATES SCROLLBAR */
+.page-body {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 20px;
+
+  scrollbar-width: thin;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #c7cbd1;
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}

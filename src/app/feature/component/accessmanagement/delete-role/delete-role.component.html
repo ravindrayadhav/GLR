@@ -1,0 +1,24 @@
+<div class="row container-second">
+  <div class="row">
+    <div>
+      <h3>Are you sure to delete this Role?</h3>
+      <!-- <p class="text-muted">{{ userName }}</p> -->
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-3"></div>
+
+    <div class="col-3">
+      <button class="buttons2 form-control" type="button" (click)="clickNo()" [disabled]="isDeleting">
+        Cancel
+      </button>
+    </div>
+
+    <div class="col-3">
+      <button class="buttons3 form-control" type="button" (click)="clickYes()" [disabled]="isDeleting">
+        {{ isDeleting ? 'Deleting...' : 'Delete' }}
+      </button>
+    </div>
+  </div>
+</div>

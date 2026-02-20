@@ -1,0 +1,47 @@
+<div class="edit-route-modal">
+  <div class="modal-head">
+    <h5 class="modal-title">{{ title }}</h5>
+    <button type="button" class="btn-close" (click)="close()"></button>
+  </div>
+   <div class="container-fluid p-3">
+    
+  <div class="modal-body">
+    <div class="row g-3">
+      <div class="col-12 col-md-6">
+        <label class="form-label">GT Pattern</label>
+        <input class="form-control" [(ngModel)]="form.pattern" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label class="form-label">Destination</label>
+        <input class="form-control" [(ngModel)]="form.destination" />
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Priority</label>
+        <input type="number" class="form-control" [(ngModel)]="form.priority" min="0" />
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Protocol</label>
+        <select class="form-select" [(ngModel)]="form.protocol">
+          <option *ngFor="let p of protocolOptions" [ngValue]="p">{{ p }}</option>
+        </select>
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label class="form-label">Status</label>
+        <select class="form-select" [(ngModel)]="form.active">
+          <option [ngValue]="true">Active</option>
+          <option [ngValue]="false">Inactive</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary px-4" (click)="save()">Save</button>
+      <button class="btn btn-light px-4" (click)="close()">Cancel</button>
+    </div>
+  </div>
+   </div>
+</div>

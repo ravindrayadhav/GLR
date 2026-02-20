@@ -1,0 +1,79 @@
+<nav class="sidebar" [class.collapsed]="isCollapsed">
+  <div class="sidebar-header">
+    <div class="logo-container">
+      <img
+        src="http://44.231.6.59:8080/Spam-controller/assets/logo-tvas.png"
+        alt="Logo"
+        class="logo"
+      />
+     
+    </div>
+
+    <button class="collapse-btn" (click)="toggleSidebar()">
+      <i
+        class="fa-solid"
+        [ngClass]="isCollapsed ? 'fa-chevron-right' : 'fa-chevron-left'"
+        style="margin-right: -8px; margin-left: -8px; font-size: 12px"
+      ></i>
+    </button>
+  </div>
+
+  <div class="menu-container">
+    <ul class="menu">
+      <li
+        *ngFor="let item of menuItems"
+        class="menu-item"
+        [class.open]="item.open"
+        [class.active]="item.isActive"
+      >
+        <a
+          (click)="
+            item.children?.length
+              ? toggleSubmenu(item)
+              : setActiveItem(item.label, item.link)
+          "
+        >
+          <div class="menu-main">
+            <img
+              *ngIf="item.icon?.includes('assets')"
+              [src]="item.icon"
+              alt="icon"
+              class="menu-icon-img"
+            />
+
+            <i
+              *ngIf="!item.icon?.includes('assets')"
+              class="menu-icon"
+              [ngClass]="item.icon"
+            ></i>
+
+            <span class="menu-text" *ngIf="!isCollapsed">
+              {{ item.label }}
+            </span>
+          </div>
+
+          <i
+            *ngIf="item.children?.length && !isCollapsed"
+            style="font-size: 12px"
+            class="fa-solid fa-chevron-right arrow"
+            [ngStyle]="{ transform: item.open ? 'rotate(90deg)' : 'rotate(0deg)' }"
+          ></i>
+        </a>
+
+        <ul class="submenu" *ngIf="item.children?.length && item.open">
+          <li
+            *ngFor="let child of item.children"
+            [class.child-active]="child.label === selectedChild"
+          >
+            <a
+              [routerLink]="child.link"
+              (click)="onChildMenuClick(child.label, child.link!)"
+            >
+              {{ child.label }}
+            </a>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</nav>

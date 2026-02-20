@@ -1,0 +1,175 @@
+.container-custom {
+  display: flex;
+  flex-direction: column;
+}
+
+.container-wrap {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.column1 {
+  max-width: 100px;
+  width: 89px;
+}
+
+.column2 {
+  max-width: calc(100% - 100px);
+  width: 100%;
+  padding: 0rem 0rem;
+  
+}
+
+
+
+.main-form {
+  margin-top: 0px;
+  // background-color: #fff;
+  // box-shadow: 0px 3px 5px 5px rgb(196 196 196 / 36%);
+  margin-left: 17% !important;
+ 
+  border-radius: 24px;
+  border: none;
+  font-family: 'Poppins', sans-serif;
+}
+
+.grid-container {
+    display: flex;
+    grid-template-columns: auto auto auto;
+    
+    padding: 10px;
+    
+  }
+  .grid-item {
+    font-size: 30px;
+    margin: 2px;
+    //border: 2px solid;
+    padding: 17px;
+    float: left;
+    width: 312px;
+    text-align: left;
+    margin-right: 1.5rem;
+    border-radius: 10px
+  }
+  .nav-head{
+    position: absolute;
+    left: 28%;
+    width: 70%;
+ 
+  }
+  .top-nav{
+    border: 2px solid;
+    padding: 17px;
+    margin: 13px;
+    float: left;
+    width: 238px;
+    text-align: center;
+    margin-right: 4rem;
+    border-radius: 20px;
+  }
+  img{
+    height: 40px;
+    width: 40px;
+  }
+  .first-container{
+    // margin: 17px 44px -11px 11px;
+    padding-left: 15px;
+    padding-bottom: 0px;
+    border-radius: 15px;
+    padding-top: 5px;
+    background-color: #1C37A1;
+    border: none;
+    /* color: #fff; */
+    font-weight: bold;
+  }
+  .first-container p{
+    padding: 10px;
+
+  }
+  .first-header{
+    /* background-color: red; */
+    /* padding: 10px; */
+    /* border-radius: 15px; */
+    width: 100%;
+  }
+  .firsthead{
+    background-color: #fff;
+    padding: 3px 0px 0px -8px;
+    margin: -9px 0px -2px -15px;
+    border-radius: 1rem;
+    padding-bottom: 1rem;
+    box-shadow: 0 10px 11px rgba(8, 6, 8, 0.4);
+  }
+
+  .container-head{
+    margin-top: -1rem 
+  }
+  .buttons{
+    
+    border: none;
+    background-color: #0D128B;
+    color: #fff;
+    padding: 8px 24px;
+    width: 220px;
+    cursor: pointer;
+    border-radius: 30px;
+    text-align: center;
+    margin: 0px;
+    margin-top: 20px;
+    margin-bottom: 10px
+      }
+      .buttons1{
+    
+        border: none;
+        background-color: gray;
+        color: #8B0D0D;
+        padding: 8px 24px;
+        width: 220px;
+        cursor: pointer;
+        border-radius: 30px;
+        text-align: center;
+        margin: 0px;
+        margin-top: 20px;
+        margin-bottom: 10px
+          }
+          // .form-control{
+          //   border: 2px solid #1C37A1;
+          //   border-radius: 15px;
+          //   color: #1C37A1;
+          // }
+          .stick{
+            position: -webkit-sticky;
+             position: sticky;
+            top: 0;
+           z-index: 1;
+  
+          }
+          .reset-icon{
+            position: relative;
+            right: 5rem;
+            bottom: 3px ;
+            height: 16px;
+            width: 16px;
+          }
+          /* Ensure default styles are applied */
+select.form-control {
+  appearance: auto; /* Reset appearance to default */
+  -webkit-appearance: menulist; /* Ensure dropdown arrow on Webkit browsers */
+  -moz-appearance: menulist; /* Ensure dropdown arrow on Firefox */
+}
+
+/* Optional: Additional custom styles for the select element */
+select.form-control {
+  width: 100%;
+  padding: .375rem 1.75rem .375rem .75rem; /* Adjust padding to ensure arrow is not overlapped */
+  border: 2px solid #1C37A1;
+  border-radius: 15px;
+  //background: #fff url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 5'%3E%3Cpath fill='%23333' d='M2 0L0 2h4z'/%3E%3C/svg%3E") no-repeat right .75rem center/8px 10px;
+  background-clip:padding-box;
+}
+          
+          
+
+
+
+          

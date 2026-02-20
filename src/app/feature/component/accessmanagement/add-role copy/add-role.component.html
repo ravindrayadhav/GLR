@@ -1,0 +1,108 @@
+
+<div class="text-left dialog-heading">
+    <button type="button" class="btn-close" aria-label="Close" style="float: right;" (click)="goBack()"></button>
+  </div>
+  <div >
+    <div class="row">
+        <div>
+            <div class="first-container" >
+                <div class="card-body" >
+                    <div class="row container-head">                        
+                        <div class="col-8 ">
+                            <p style="color: #fff; margin-top: 1rem;">Add Role</p> 
+                        </div>                      
+                    </div>
+                    <form class="firsthead" [formGroup]="roleForm">
+                        <div class="row" style="margin-top: 10px;margin-bottom: 10px;padding-right: 1rem;padding-left: 1rem;" >
+                          <div class="col-md-4 mb-3">
+                            <label class="text-color12">Role Name</label>
+                             <input type="text" style="margin-top:0.7rem" class="form-control" maxlength="50" formControlName="roleName" [ngClass]="{
+                    'is-invalid': submitted && f['roleName'].errors
+                  }" />
+      <span *ngIf="submitted && f['roleName'].errors" class="invalid-feedback">
+        <span *ngIf="f['roleName'].errors">Role Name is required</span>
+      </span>
+                          </div>
+                          <div class="col-md-4 mb-3">
+                            <label class="text-color12">Role Type</label>
+                             <ng-multiselect-dropdown
+            [data]="reportOptions"
+            formControlName="reportName"
+            [settings]="multiselectListSettings5"
+            [placeholder]="'Select Report Name'">
+          </ng-multiselect-dropdown>
+                             <!-- <select class="form-control dropdown" style="appearance: auto;color: #000;margin-top: 0.7rem;" formControlName="roleType"
+        [ngClass]="{ 'is-invalid': submitted && f['roleType'].errors }" (change)="getRoleTypeValue($event)">
+        <option value="" disabled selected>Select Role Type</option>
+        <option *ngFor="let val of roleTypeApiValue" [value]="val">
+          {{ val }}
+        </option>
+      </select> -->
+       <span *ngIf="submitted && f['roleType'].errors" class="invalid-feedback">
+        <span *ngIf="f['roleType'].errors">Role Type is required</span>
+      </span>
+                          </div>
+                           <div class="col-md-4 mb-3">
+      <label class="form-label fw-semibold text-color12">Report Name</label>
+       <!-- <input
+          type="text"
+          class="form-control"
+          formControlName="roleName"
+          placeholder="Enter Role Name"
+        /> -->
+      <ng-multiselect-dropdown [placeholder]="'Select Report'" [settings]="multiselectListSettings5"
+        formControlName="reportName" [data]="unique" (onSelect)="OnChangeProtocol1($event)">
+      </ng-multiselect-dropdown>
+
+      <div *ngIf="submitted && f['reportName'].errors" style="position: absolute">
+        <span class="text-danger" *ngIf="f['reportName'].errors['required']">
+          Report name is Required
+        </span>
+      </div>
+
+
+
+    </div>
+                    <!-- <div class="col-md-3 mb-3">
+                  <label style="margin-bottom: 7px;" class="text-color12">HPMN Country</label>
+                 <ng-multiselect-dropdown 
+                    style="margin-top: 0.7rem;"
+                    formControlName="hpmnCountry"
+                    [placeholder]="'Select HPMN Country'"
+                    [data]="hpmnCountryData"
+                    [settings]="dropdownSettings"
+                    (onSelect)="onCountrySelect($event)"
+                    (onDeSelect)="onCountryDeSelect($event)"
+                    (onSelectAll)="onCountrySelectAll($event)"
+                    (onDeSelectAll)="onCountryDeSelectAll($event)">
+                  </ng-multiselect-dropdown>
+                  
+                  <div *ngIf="submitted && f['hpmnCountry'].errors" style="position: absolute">
+                    <span class="text-danger" *ngIf="f['hpmnCountry'].errors['required']">
+                      HPMN Country is Required
+                    </span>
+                  </div>
+                </div> -->
+                          
+                      </div>
+                     
+                   
+                    <div class="row" style="margin-top: 10px;margin-bottom: 10px;padding-right: 1rem;padding-left: 1rem;" >
+                        
+                        <div class="col-md-4 mb-3">
+                        </div>
+                      
+                        <div class="col-md-2 mb-3">
+                          <button class="buttons1 form-control"type="button" style="text-align: center; color: #fff;" (click)="Onsubmit()">Add                               
+                          </button>
+                        </div>
+                        <div class="col-md-2 mb-3">
+                          <button class="buttons1 form-control"type="button" style="text-align: center; color: #fff;" (click)="goBack()">Cancel                             
+                          </button>
+                        </div>                 
+                    </div>
+                    </form>
+                </div>
+            </div>
+  
+  

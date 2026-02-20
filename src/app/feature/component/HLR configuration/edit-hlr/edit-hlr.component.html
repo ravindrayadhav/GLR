@@ -1,0 +1,52 @@
+<div class="edit-route-modal">
+  <div class="modal-head">
+    <h5 class="modal-title">{{ title }}</h5>
+    <button type="button" class="btn-close" (click)="cancel()"></button>
+  </div>
+
+  <form>
+    <div class="container-fluid p-3">
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">HLR Name</label>
+          <input class="form-control" name="name" [(ngModel)]="form.name" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">GT Address</label>
+          <input class="form-control" name="gtAddress" [(ngModel)]="form.gtAddress" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">IP Address</label>
+          <input class="form-control" name="ip" [(ngModel)]="form.ip" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Port</label>
+          <input class="form-control" type="number" name="port" [(ngModel)]="form.port" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Protocol</label>
+          <select class="form-select" name="protocol" [(ngModel)]="form.protocol">
+            <option *ngFor="let p of protocols" [value]="p.value">{{ p.label }}</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Link Status</label>
+          <select class="form-select" name="linkStatus" [(ngModel)]="form.linkStatus">
+            <option value="Up">Up</option>
+            <option value="Down">Down</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-light btn-light-gray" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>

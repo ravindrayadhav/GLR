@@ -1,0 +1,83 @@
+<div class="text-left dialog-heading">
+  <button type="button" class="btn-close" aria-label="Close" style="float:right" (click)="goBack()"></button>
+</div>
+
+<div class="first-container">
+  <div class="card-body">
+    <div class="row container-head">
+      <div class="col-8">
+        <p style="color:#fff; margin-top:1rem;">Add Role</p>
+      </div>
+    </div>
+
+    <form class="firsthead" [formGroup]="roleForm">
+      <div class="row" style="margin-top:15px; margin-bottom:10px; padding: 0 1rem;">
+
+        <!-- Role Name -->
+        <div class="col-md-4 mb-3">
+          <label class="text-color12">Role Name</label>
+          <input type="text" class="form-control" style="margin-top:0.7rem"
+                 maxlength="50" formControlName="roleName"
+                  />
+          <span *ngIf="submitted && f['roleName']?.errors" class="invalid-feedback">
+            Role Name is required
+          </span>
+        </div>
+
+        <!-- Role Type -->
+        <div class="col-md-4 mb-3 mt-2">
+          <label class="text-color12">Role Type</label>
+
+          <ng-multiselect-dropdown
+            [data]="roleTypeOptions"
+            formControlName="roleType"
+            [settings]="roleTypeSettings"
+            [placeholder]="isLoadingRoleTypes ? 'Loading...' : 'Select Role Type'">
+          </ng-multiselect-dropdown>
+
+          <span *ngIf="submitted && f['roleType']?.errors" class="invalid-feedback">
+            Role Type is required
+          </span>
+        </div>
+
+        <!-- Report Name (auto changes based on roleType) -->
+        <div class="col-md-4 mb-3 mt-2">
+          <label class="text-color12">Report Name</label>
+
+          <ng-multiselect-dropdown
+            [data]="reportOptions"
+            formControlName="reportName"
+            [settings]="reportSettings"
+            [placeholder]="isLoadingReports ? 'Loading...' : 'Select Report'">
+          </ng-multiselect-dropdown>
+
+          <span *ngIf="submitted && f['reportName']?.errors" class="invalid-feedback">
+            Report Name is required
+          </span>
+        </div>
+
+      </div>
+
+      <div class="row" style="margin-top:10px; margin-bottom:10px; padding: 0 1rem;">
+        <div class="col-md-4 mb-3"></div>
+
+        <div class="col-md-2 mb-3">
+          <button class="buttons1 form-control" type="button"
+                  style="text-align:center; color:#fff;"
+                  (click)="Onsubmit()">
+            Add
+          </button>
+        </div>
+
+        <div class="col-md-2 mb-3">
+          <button class="buttons1 form-control" type="button"
+                  style="text-align:center; color:#fff;"
+                  (click)="goBack()">
+            Cancel
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

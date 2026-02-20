@@ -1,0 +1,68 @@
+<!--spinner start-->
+<ngx-spinner bdColor="rgba(51,51,51,0.8)"color="#fff"type="ball-scale-multiple">
+  <p style="font-size: 20px; color: white">Loading...</p>
+</ngx-spinner>
+<!--spinner end-->
+<div class="page">
+  <!-- Header -->
+  <div class="card top-card">
+    <div class="card-body">
+      <h2 class="page-title">{{ title }}</h2>
+      <p class="page-subtitle">{{ subtitle }}</p>
+    </div>
+  </div>
+
+  <!-- Logs Card -->
+  <div class="card section-card mt-4">
+    <div class="card-body">
+      <div class="section-title">System Logs</div>
+      <hr class="section-divider" />
+       <div class="container-fluid">
+        <div class="row g-3 align-items-end mb-2">
+
+  <!-- Level -->
+  <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+    <label class="form-label mb-1">Level</label>
+    <select
+      class="form-select form-select-sm"
+      [(ngModel)]="filters.level">
+      <option *ngFor="let l of levels" [value]="l.value">
+        {{ l.label }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Component -->
+  <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+    <label class="form-label mb-1">Component</label>
+    <select
+      class="form-select form-select-sm"
+      [(ngModel)]="filters.component">
+      <option *ngFor="let c of components" [value]="c.value">
+        {{ c.label }}
+      </option>
+    </select>
+  </div>
+
+  <!-- Export Button -->
+  <div class="col-12 col-md-3 col-lg-2 d-flex">
+    <button
+      class="btn btn-success btn-sm export-btn w-100 mt-auto"
+      (click)="exportLogs()">
+      Export Logs
+    </button>
+  </div>
+
+</div>
+
+       </div>
+ 
+      <!-- Log Viewer -->
+      <div class="log-viewer mt-3">
+        <pre class="log-pre m-0">
+<span *ngFor="let l of filteredLogs">{{ formatLine(l) }}&#10;</span>
+        </pre>
+      </div>
+    </div>
+  </div>
+</div>

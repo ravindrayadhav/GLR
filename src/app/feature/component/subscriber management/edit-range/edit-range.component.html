@@ -1,0 +1,55 @@
+<div class="edit-route-modal">
+  <div class="modal-head">
+    <h5 class="modal-title">{{ title }}</h5>
+    <button type="button" class="btn-close" (click)="cancel()"></button>
+  </div>
+
+  <form>
+    <div class="container-fluid p-3">
+      <div class="dialog-body">
+        <div class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label">IMSI Prefix</label>
+            <input class="form-control" name="imsiPrefix" [(ngModel)]="form.imsiPrefix" />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Home PLMN</label>
+            <input class="form-control" name="homePlmn" [(ngModel)]="form.homePlmn" />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Range Start</label>
+            <input class="form-control" name="rangeStart" [(ngModel)]="form.rangeStart" />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Range End</label>
+            <input class="form-control" name="rangeEnd" [(ngModel)]="form.rangeEnd" />
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Assign HLR</label>
+            <select class="form-select" name="hlr" [(ngModel)]="form.hlr">
+              <option *ngFor="let h of hlrOptions" [value]="h.id">{{ h.name }}</option>
+            </select>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label">Status</label>
+            <select class="form-select" name="status" [(ngModel)]="form.status">
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <!-- IMPORTANT: type="button" so it won't submit/reset -->
+      <button type="button" class="btn btn-light btn-light-gray" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>

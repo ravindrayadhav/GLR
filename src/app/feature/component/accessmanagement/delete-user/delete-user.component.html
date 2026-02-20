@@ -1,0 +1,29 @@
+<div class="fixed inset-0 flex items-center justify-center">
+  <div class="bg-white backdrop-blur-md p-6  shadow-sm w-80 sm:w-96 text-center">
+      <div class="p-4">
+          <svg class="w-16 h-16 mx-auto text-red-600 w-25" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+      </div>
+      <p class="text-lg font-semibold text-gray-900">Confirm Deletion</p>
+      <p class="text-sm text-gray-700 mt-2 px-4">Are You Sure You Want To Delete User Data</p>
+      <div class="container-fluid mb-3">
+          <div class="row">
+            <div class="col-md-3"></div>
+            <div class="col-md-3">
+                <button class=" bg-danger w-100 text-white py-3 rounded  shadow-md"
+              >
+              Delete
+          </button>
+          </div>
+            <div class="col-md-3">
+                <button (click)="cancel()"  class=" bg-gray w-100 py-3 rounded  shadow-md">
+              Cancel
+          </button>
+            </div>
+            <div class="col-md-3"></div>
+          </div>
+      </div>
+  </div>
+</div>
+

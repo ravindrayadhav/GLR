@@ -1,0 +1,62 @@
+mat-dialog-container {
+  background-color: #3454D1 !important;
+  padding: 0px 0px 0px 0px !important;
+  overflow: hidden !important;
+  border-radius: 15px !important;
+}
+.container-second{
+  padding-bottom: 5rem;
+  border-radius: 15px;
+  padding-top: 5rem;
+  background-color: #3454D1;
+  border: none;
+ 
+ }
+ h3{
+   text-align: center;
+   color:#fff;
+   font-weight: bold;
+ }
+ .center{
+   display: block;
+   margin-left: auto;
+   margin-right: auto;
+   width: 10%;
+ }
+ .stick{
+   position: -webkit-sticky;
+    position: sticky;
+   top: 0;
+  z-index: 1;
+
+ }
+ .buttons2{
+
+  border: none;
+  background-color:#0D128B;
+  color: #fff;
+  padding: 8px 24px;
+ 
+  cursor: pointer;
+  border-radius: 30px;
+  text-align: center;
+  margin: 0px;
+  margin-top: 10px;
+  margin-bottom: 20px;
+    }
+    .buttons3{
+
+      border: none;
+      background-color: #B5BCD2;
+      color: #0D128B;
+      padding: 8px 24px;
+      
+      cursor: pointer;
+      border-radius: 30px;
+      text-align: center;
+      margin: 0px;
+      margin-top: 10px;
+      margin-bottom: 20px;
+        }
+
+ 

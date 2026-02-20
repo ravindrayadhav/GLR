@@ -1,0 +1,105 @@
+<!-- ✅ FULL CODE: edit-user.component.html -->
+
+<div class="text-left dialog-heading">
+  <button type="button" class="btn-close" aria-label="Close" style="float:right" (click)="onClose()"></button>
+</div>
+
+<div class="first-container">
+  <div class="card-body">
+    <div class="row container-head">
+      <div class="col-12">
+        <p style="color:#fff; margin-top:1rem;">Edit User</p>
+      </div>
+    </div>
+
+    <!-- ✅ DEBUG (remove later) -->
+    <!-- <pre style="background:#f5f5f5;padding:8px;font-size:12px;margin-top:10px;">
+Row: {{ row | json }}
+Form: {{ editUserForm?.value | json }}
+    </pre> -->
+
+    <form [formGroup]="editUserForm" class="firsthead">
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">User Name</label>
+          <input type="text" class="form-control" maxlength="50" formControlName="name" />
+          <div *ngIf="submitted && f['name'].errors">
+            <span class="text-danger" *ngIf="f['name'].errors['required']">User Name is required</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-control" maxlength="50" formControlName="email" />
+          <div *ngIf="submitted && f['email'].errors">
+            <span class="text-danger" *ngIf="f['email'].errors['required']">Email is required</span>
+            <span class="text-danger" *ngIf="f['email'].errors['email']">Enter valid email</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="text" class="form-control" maxlength="15" formControlName="phonenumber" />
+          <div *ngIf="submitted && f['phonenumber'].errors">
+            <span class="text-danger" *ngIf="f['phonenumber'].errors['required']">Phone number is required</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Password</label>
+          <div class="input-group">
+            <input
+              class="form-control"
+              [type]="showPassword ? 'text' : 'password'"
+              formControlName="password"
+              minlength="8"
+              maxlength="20" />
+            <span class="input-group-text" style="cursor:pointer" (click)="togglePasswordVisibility()">
+              <i class="bi" [ngClass]="showPassword ? 'bi-eye-slash-fill' : 'bi-eye-fill'"></i>
+            </span>
+          </div>
+
+          <div *ngIf="submitted && f['password'].errors">
+            <span class="text-danger" *ngIf="f['password'].errors['required']">Password is required</span>
+            <span class="text-danger" *ngIf="f['password'].errors['minlength']">Minimum 8 characters</span>
+            <span class="text-danger" *ngIf="f['password'].errors['maxlength']">Maximum 20 characters</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Dates shown here -->
+      <div class="row">
+        <div class="col-md-6 mb-3">
+          <label class="form-label">Start Date & Time</label>
+          <input type="datetime-local" class="form-control" formControlName="startDateTime" />
+          <div *ngIf="submitted && f['startDateTime'].errors">
+            <span class="text-danger" *ngIf="f['startDateTime'].errors['required']">Start Date & Time is required</span>
+          </div>
+        </div>
+
+        <div class="col-md-6 mb-3">
+          <label class="form-label">End Date & Time</label>
+          <input type="datetime-local" class="form-control" formControlName="endDateTime" />
+          <div *ngIf="submitted && f['endDateTime'].errors">
+            <span class="text-danger" *ngIf="f['endDateTime'].errors['required']">End Date & Time is required</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="row mt-4">
+        <div class="col-md-6 text-end">
+          <button type="button" class="btn btn-outline-primary" (click)="onClose()">Close</button>
+        </div>
+        <div class="col-md-6 text-start">
+          <button type="button" class="btn saveBtn" (click)="onAdd()" [disabled]="isLoading">
+            {{ isLoading ? 'Updating...' : 'Update' }}
+          </button>
+        </div>
+      </div>
+
+    </form>
+  </div>
+</div>

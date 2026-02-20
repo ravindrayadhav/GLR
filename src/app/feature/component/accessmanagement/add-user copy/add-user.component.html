@@ -1,0 +1,108 @@
+<div class="container-customs">
+  <div class="container-wraps">
+
+    <div class="search-panels">
+      <div class="top-frames">
+      </div>
+      <div>
+
+        <div class="main-forms">
+          <div class="container-fluid">
+            <div class="row container-heads" style="background: #13256d;">
+              <div class="col-12 col-md-8">
+                <p style="color: #fff; margin-top: 1rem;">Add User</p>
+
+                
+              </div>
+            </div>
+            <div class="row firstheads">
+              <div class="col-12 col-md-12">
+                <form [formGroup]="addUserFormGroup">
+                  <div class="row" style="margin-top: 10px; ">
+                    <div class="col-12 col-md-3">
+                      <label>User Name</label>
+                      <input type="text" class="form-control" formControlName="userName">
+                      <span *ngIf="submitted && f['userName'].errors" style="color: red;">
+                        <span *ngIf="f['userName'].errors['required']">User Name is required</span>
+                      </span>
+                    </div>
+
+                    <div class="col-12 col-md-3">
+                      <label>Password</label>
+                      <input type="password" class="form-control" formControlName="password">
+                      <span *ngIf="submitted && f['password'].errors" style="color: red;">
+                        <span *ngIf="f['password'].errors['required']">Password is required</span>
+                      </span>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label>Email Id</label>
+                      <input type="password" class="form-control" formControlName="emailId">
+                      <span *ngIf="submitted && f['emailId'].errors" style="color: red;">
+                        <span *ngIf="f['emailId'].errors['required']">Email id is required</span>
+                      </span>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label>Phone Number</label>
+                      <input type="number" class="form-control" formControlName="phoneNumber">
+                      <span *ngIf="submitted && f['phoneNumber'].errors" style="color: red;">
+                        <span *ngIf="f['phoneNumber'].errors['required']">Phone Number is required</span>
+                      </span>
+                    </div>
+
+                  </div>
+                  <div class="row" style="margin-top: 10px; ">
+                    <!-- <div class="col-12 col-md-3">
+                      <label>Role Name</label>
+                     
+                      <select class="form-control" formControlName="RollName" id="mySelect">
+                        <option value="" hidden>Select</option>
+                        <option value="SOR View">SOR View</option>
+                        <option value="SOR Edit">SOR Edit</option>
+                        <option value="Admin">Admin</option>
+                      </select>
+                      <span *ngIf="submitted && f['RollName'].errors" style="color: red;">
+                        <span *ngIf="f['RollName'].errors['required']">Role Name is required</span>
+                      </span>
+                    </div> -->
+
+                    <div class="col-12 col-md-3">
+                      <label>Start Date</label>
+                      <input type="datetime-local" class="form-control" formControlName="startDate">
+                      <span *ngIf="submitted && f['startDate'].errors" style="color: red;">
+                        <span *ngIf="f['startDate'].errors['required']">Start Date is required</span>
+                      </span>
+                    </div>
+                    <div class="col-12 col-md-3">
+                      <label>End date</label>
+                      <input type="datetime-local" class="form-control" formControlName="endDate">
+                      <span *ngIf="submitted && f['endDate'].errors" style="color: red;">
+                        <span *ngIf="f['endDate'].errors['required']">End Date is required</span>
+                      </span>
+                    </div>
+
+                    
+                  </div>
+                  <div class="row">
+                    <div class="col-12 col-md-3">
+                      <button class="buttons " type="button" (click)="onAdd()">Add User
+
+                      </button>
+
+                    </div>
+                    <div class="col-md-3 col-12">
+                      <button class="buttons" type="button" mat-icon-button (click)="onClose()">
+    Cancel
+  </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

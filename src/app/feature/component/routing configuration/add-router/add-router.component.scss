@@ -1,0 +1,39 @@
+.add-route-modal {
+  width: 100%;
+  max-width: 100%;
+}
+
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 8px 16px;
+}
+
+.modal-title {
+  font-size: 22px;
+  font-weight: 800;
+  margin: 0;
+  color: #fff;
+}
+
+.modal-body {
+  padding: 0 16px 16px 16px;
+}
+
+.form-label {
+  margin-bottom: 6px;
+  color: #111827;
+}
+
+.form-control,
+.form-select {
+  border-radius: 6px;
+  border-color: #cbd5e1;
+}
+
+.btn-cancel {
+  background: #e6ebf2;
+  border-color: #e6ebf2;
+  color: #334155;
+}

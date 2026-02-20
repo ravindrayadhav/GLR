@@ -1,0 +1,226 @@
+a {
+  text-decoration: none;
+}
+li {
+  list-style: none;
+}
+html {
+  overflow-x: hidden;
+}
+#content nav {
+  height: 67px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  grid-gap: 24px;
+  font-family: "Lato", sans-serif;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: auto;
+}
+#content nav a {
+  color: #342e37;
+}
+@media (max-width: 360px) {
+  #content nav .profile img {
+    display: none;
+  }
+}
+@media (min-width: 360px) {
+  #content nav .profile img {
+    width: 36px;
+    height: 36px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+  }
+}
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 24px;
+  background-color: #1c37a1;
+}
+.profile-section {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+.logout-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: #ef4444;
+  color: white;
+  border: none;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-size: 0.875rem;
+}
+
+.logout-btn:hover {
+  background-color: #dc2626;
+}
+.main-section {
+  display: none;
+}
+@media (max-width: 576px) {
+  #content {
+    display: none;
+  }
+  .main-section {
+    display: block;
+  }
+  .navbar2 {
+    background: #1c37a1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    padding: 6px;
+  }
+  .menu-icon2 {
+    cursor: pointer;
+    font-size: 15px;
+    color: #fff;
+    margin-right: 7px;
+  }
+  .profile-section2 {
+    display: flex;
+    align-items: self-start;
+    gap: 5px;
+  }
+  .profile-img2 {
+    width: 16px;
+    height: 16px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #ddd;
+    margin-top: 2px;
+  }
+  .fullscreen-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #1c37a1;
+    color: #fff;
+    z-index: 2000;
+    padding: 20px;
+    overflow-y: auto;
+    animation: slideDown 0.3s ease forwards;
+  }
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  .fullscreen-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  .fullscreen-header h5 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+  }
+  .fullscreen-menu-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .fullscreen-menu-list li {
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+  }
+  .fullscreen-menu-list li.active {
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+  }
+  .menu-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    justify-content: space-between;
+  }
+  .menu-title img {
+    width: 20px;
+    height: 20px;
+  }
+  .submenu {
+    list-style: none;
+    margin-left: 35px;
+    margin-top: 5px;
+  }
+  .submenu li {
+    padding: 6px 0;
+  }
+  .submenu li a {
+    color: #ddd;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  .submenu li a:hover {
+    color: #fff;
+  }
+}
+.title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-icon {
+  width: 25px;
+  height: auto;
+}
+
+.title-text {
+  color: white;
+  font-weight: 600;
+  margin: 0;
+}
+.fullscreen-menu {
+  animation: fadeInScale 0.3s ease forwards;
+}
+
+.fullscreen-menu.hide {
+  animation: fadeOutScale 0.25s ease forwards;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOutScale {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-10px); }
+}

@@ -1,0 +1,35 @@
+@import '@angular/material/prebuilt-themes/indigo-pink.css';
+body {
+    display: block;
+    margin: 0px !important;
+} 
+/* Toster Css (Global) */
+#toast-container > div {
+  background: #1f1f1f !important;
+  color: #f1f1f1 !important;
+  border-radius: 10px !important;
+  padding: 16px !important;
+  animation: slideInRight 0.35s ease-out forwards;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+}
+@keyframes slideInRight {
+  from { transform: translateX(40px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+#toast-container .toast-progress {
+  height: 3px !important;
+}
+#toast-container .toast-success {
+  background: #0c8a05 !important;
+  color: #ffffff !important;
+}
+#toast-container .toast-success .toast-progress {
+  background-color: #6dff72 !important;
+}
+#toast-container .toast-error {
+  background: #c40707 !important;
+  color: white !important;
+}
+#toast-container .toast-error .toast-progress {
+  background-color: #ff6363 !important;
+}

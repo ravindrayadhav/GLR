@@ -1,0 +1,47 @@
+<div class="edit-route-modal">
+  <div class="modal-head">
+    <h5 class="modal-title">{{ title }}</h5>
+    <button type="button" class="btn-close" (click)="cancel()"></button>
+  </div>
+
+  <form>
+    <div class="container-fluid p-3">
+      <div class="row g-3">
+        <div class="col-12 col-md-6">
+          <label class="form-label">Alarm Type</label>
+          <input class="form-control" name="alarmType" [(ngModel)]="form.alarmType" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Severity</label>
+          <select class="form-select" name="severity" [(ngModel)]="form.severity">
+            <option value="Major">Major</option>
+            <option value="Critical">Critical</option>
+          </select>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Threshold</label>
+          <input class="form-control" name="threshold" [(ngModel)]="form.threshold" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label class="form-label">Duration</label>
+          <input class="form-control" name="duration" [(ngModel)]="form.duration" />
+        </div>
+
+        <div class="col-12">
+          <label class="form-label d-block">Enabled</label>
+          <div class="form-check form-switch mt-1">
+            <input class="form-check-input" type="checkbox" name="enabled" [(ngModel)]="form.enabled" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dialog-footer">
+      <button type="button" class="btn btn-light btn-light-gray" (click)="cancel()">Cancel</button>
+      <button type="button" class="btn btn-primary" (click)="save()">Save</button>
+    </div>
+  </form>
+</div>

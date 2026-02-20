@@ -1,0 +1,25 @@
+<div class="confirm-modal">
+  <div class="modal-head">
+    <h5 class="modal-title">{{ title }}</h5>
+    <button type="button" class="btn-close" (click)="cancel()" [disabled]="busy"></button>
+  </div>
+
+  <div class="modal-body p-3">
+    <div class="alert alert-warning mb-0">
+      {{ message }}
+    </div>
+
+    <div *ngIf="busy" class="progress mt-3">
+      <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" style="width: 100%"></div>
+    </div>
+  </div>
+
+  <div class="modal-footer">
+    <button type="button" class="btn btn-light btn-light-gray" (click)="cancel()" [disabled]="busy">
+      Cancel
+    </button>
+    <button type="button" class="btn btn-success" (click)="confirm()" [disabled]="busy">
+      Yes, Clear Cache
+    </button>
+  </div>
+</div>
